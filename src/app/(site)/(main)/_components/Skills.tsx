@@ -6,7 +6,7 @@ import { SKILLS } from "@/constant";
 const Skills = () => {
   return (
     <Container id="skills">
-      <Title heading="Things I Know" />
+      <Title heading="Skills" />
       <div className="w-full space-y-2">
         {SKILLS.map((skillCtg, index) => (
           <Marquee key={index} reverse={index % 2 === 1} pauseOnHover>

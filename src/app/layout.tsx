@@ -80,8 +80,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_CONFIG.title,
     description: SITE_CONFIG.description,
-    site: SITE_CONFIG.twitterHandle,
-    creator: SITE_CONFIG.twitterCreator,
     images: [`${SITE_CONFIG.url}${SITE_CONFIG.defaultOgImage}`],
   },
 

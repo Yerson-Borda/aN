@@ -3,37 +3,31 @@
  */
 
 export const SITE_CONFIG = {
-  name: "Aarab Nishchal",
-  shortName: "Aarab",
-  title: "Aarab Nishchal - AI Engineer & Full-Stack Developer",
-  titleTemplate: "%s | Aarab Nishchal",
+  name: "Yerson Borda",
+  shortName: "Yerson",
+  title: "Yerson Borda - Software Engineer",
+  titleTemplate: "%s | Yerson Borda",
   description:
-    "AI Engineer and full-stack developer building autonomous AI agents, LLM systems, and developer tools with Next.js, LangChain, and TypeScript.",
+    "Software engineer focused on Android, backend, and scalable system design with Kotlin, Java, Spring Boot, and Python.",
   shortDescription:
-    "AI Engineer & Full-Stack Developer building AI agents, LLM systems, and dev tools.",
-  url: "https://aarab.me",
-  domain: "aarab.me",
+    "Software engineer building Android apps and backend APIs.",
+  url: "https://yerson0810.me",
+  domain: "yerson0810.me",
   locale: "en_US",
   language: "en",
   themeColor: "#0a0a0a",
   backgroundColor: "#0a0a0a",
   categories: [
     "Technology",
-    "Artificial Intelligence",
     "Software Engineering",
-    "Full-Stack Development",
-    "AI Agents",
+    "Android Development",
+    "Backend Development",
     "Portfolio",
-    "Developer Tools",
   ],
-  twitterHandle: "@aarab_ii",
-  twitterCreator: "@aarab_ii",
-  githubUsername: "aarabii",
-  githubUrl: "https://github.com/aarabii",
-  linkedinUrl: "https://linkedin.com/in/aarab-nishchal",
-  contactEmail: "hello@aarab.me",
-  secondaryEmail: "aarab.nishchal@gmail.com",
-  phone: "+91-9546457837",
+  githubUsername: "Yerson-Borda",
+  githubUrl: "https://github.com/Yerson-Borda",
+  linkedinUrl: "https://www.linkedin.com/in/yerson-borda/",
+  contactEmail: "kira_yerson2407@mail.ru",
 
   // Visual assets
   mainIcon: "/icon.svg",
@@ -41,5 +35,5 @@ export const SITE_CONFIG = {
   favicon: "/favicon.ico",
   defaultOgImage: "/images/social_card.png",
   defaultOgImageAlt:
-    "Aarab Nishchal - AI Engineer & Full-Stack Developer Portfolio",
+    "Yerson Borda - Software Engineer",
 };

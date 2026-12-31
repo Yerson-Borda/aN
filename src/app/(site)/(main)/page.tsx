@@ -5,10 +5,10 @@ import {
   About,
   Skills,
   Experience,
+  Education,
   Projects,
   Blogs,
   Contact,
-  ILove,
   Quotes,
 } from "./_components";
 
@@ -30,9 +30,9 @@ export default function Home() {
       <RepeatSeparator />
       <About />
       <RepeatSeparator />
-      <ILove />
-      <RepeatSeparator />
       <Experience />
+      <RepeatSeparator />
+      <Education />
       <RepeatSeparator />
       <Skills />
       <RepeatSeparator />

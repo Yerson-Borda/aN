@@ -60,15 +60,13 @@ export async function generateMetadata({
     title: `${project.title} | Projects`,
     description:
       project.description ||
-      `Explore ${project.title} engineered by Aarab Nishchal. Full-stack architecture, technology stack, and live demos.`,
+      `Explore ${project.title} engineered by Yerson Borda. Architecture, technology stack, and demos.`,
     path: `/projects/${slug}`,
     ogImage: ogImageUrl,
     ogImageAlt: project.title,
     keywords: [
       project.title,
       ...(project.technologies || []),
-      "AI Project",
-      "Full-Stack Application",
       "Software Engineering",
     ],
     category: "Software Development",

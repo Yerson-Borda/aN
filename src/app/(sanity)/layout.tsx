@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Aarabii's - Sanity Studio",
+  title: "Yerson Borda - Sanity Studio",
   description: "Sanity Studio Content Management System",
   robots: {
     index: false,

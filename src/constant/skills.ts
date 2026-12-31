@@ -1,40 +1,31 @@
 import type { IconType } from "react-icons";
 
 import {
-    FaAngular,
-    FaAws,
-    FaCss3Alt,
     FaDocker,
+    FaFigma,
     FaGitAlt,
     FaGithub,
-    FaHtml5,
-    FaNodeJs,
+    FaJava,
+    FaLinux,
     FaPython,
     FaReact,
-    FaSquareJs,
 } from "react-icons/fa6";
 
 import {
-    SiDjango,
-    SiExpress,
-    SiFastapi,
-    SiGooglegemini,
-    SiLangchain,
-    SiMongodb,
-    SiMysql,
-    SiNextdotjs,
-    SiOllama,
-    SiPostman,
-    SiPytorch,
-    SiSupabase,
+    SiAstro,
+    SiDotnet,
+    SiJetpackcompose,
+    SiKotlin,
+    SiKtor,
+    SiPandas,
+    SiScikitlearn,
+    SiSpringboot,
     SiTailwindcss,
     SiTypescript,
 } from "react-icons/si";
 
 import { BiLogoPostgresql } from "react-icons/bi";
-import { MdApi } from "react-icons/md";
-import { TbVectorTriangle } from "react-icons/tb";
-import { TfiVector } from "react-icons/tfi";
+import { TbBrandCSharp } from "react-icons/tb";
 
 interface Skill {
     title: string;
@@ -49,168 +40,38 @@ interface SkillCategory {
 
 export const SKILLS = [
     {
-        title: "Languages & Databases",
+        title: "Languages",
         skills: [
-            {
-                title: "TypeScript",
-                icon: SiTypescript,
-                color: "#3178C6",
-            },
-            {
-                title: "JavaScript",
-                icon: FaSquareJs,
-                color: "#F7DF1E",
-            },
-            {
-                title: "HTML5",
-                icon: FaHtml5,
-                color: "#E34F26",
-            },
-            {
-                title: "CSS3",
-                icon: FaCss3Alt,
-                color: "#1572B6",
-            },
-            {
-                title: "Python",
-                icon: FaPython,
-                color: "#3776AB",
-            },
-            {
-                title: "MongoDB",
-                icon: SiMongodb,
-                color: "#47A248",
-            },
-            {
-                title: "PostgreSQL",
-                icon: BiLogoPostgresql,
-                color: "#4169E1",
-            },
-            {
-                title: "MySQL",
-                icon: SiMysql,
-                color: "#4479A1",
-            },
+            { title: "Kotlin", icon: SiKotlin, color: "#7F52FF" },
+            { title: "Java", icon: FaJava, color: "#E76F00" },
+            { title: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+            { title: "C#", icon: TbBrandCSharp, color: "#9B4F96" },
+            { title: "Python", icon: FaPython, color: "#3776AB" },
         ],
     },
     {
-        title: "Frameworks & Libraries",
+        title: "Frameworks & Technologies",
         skills: [
-            {
-                title: "React",
-                icon: FaReact,
-                color: "#61DAFB",
-            },
-            {
-                title: "Next.js",
-                icon: SiNextdotjs,
-                color: "#000000",
-            },
-            {
-                title: "Express.js",
-                icon: SiExpress,
-                color: "#000000",
-            },
-            {
-                title: "Tailwind CSS",
-                icon: SiTailwindcss,
-                color: "#06B6D4",
-            },
-            {
-                title: "Node.js",
-                icon: FaNodeJs,
-                color: "#339933",
-            },
-            {
-                title: "Angular",
-                icon: FaAngular,
-                color: "#DD0031",
-            },
-            {
-                title: "Django",
-                icon: SiDjango,
-                color: "#092E20",
-            },
-            {
-                title: "FastAPI",
-                icon: SiFastapi,
-                color: "#009688",
-            },
+            { title: "Jetpack Compose", icon: SiJetpackcompose, color: "#4285F4" },
+            { title: "Spring Boot", icon: SiSpringboot, color: "#6DB33F" },
+            { title: "Ktor", icon: SiKtor, color: "#C757BC" },
+            { title: ".NET", icon: SiDotnet, color: "#512BD4" },
+            { title: "React", icon: FaReact, color: "#61DAFB" },
+            { title: "Astro", icon: SiAstro, color: "#FF5D01" },
+            { title: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
         ],
     },
     {
-        title: "AI, ML & LLMs",
+        title: "Tools & Data",
         skills: [
-            {
-                title: "PyTorch",
-                icon: SiPytorch,
-                color: "#EE4C2C",
-            },
-            {
-                title: "LangChain",
-                icon: SiLangchain,
-                color: "#1C3C3A",
-            },
-            {
-                title: "Ollama",
-                icon: SiOllama,
-                color: "#000000",
-            },
-            {
-                title: "Gemini",
-                icon: SiGooglegemini,
-                color: "#1A73E8",
-            },
-            {
-                title: "ChromaDB",
-                icon: TfiVector,
-                color: "#0052FF",
-            },
-            {
-                title: "Vector Embeddings",
-                icon: TbVectorTriangle,
-                color: "#FF6B6B",
-            },
-            {
-                title: "Groq / VAPI",
-                icon: MdApi,
-                color: "#F55036",
-            },
-        ],
-    },
-    {
-        title: "Tools, Platforms & DevOps",
-        skills: [
-            {
-                title: "Git",
-                icon: FaGitAlt,
-                color: "#F05032",
-            },
-            {
-                title: "GitHub",
-                icon: FaGithub,
-                color: "#181717",
-            },
-            {
-                title: "Docker",
-                icon: FaDocker,
-                color: "#2496ED",
-            },
-            {
-                title: "Postman",
-                icon: SiPostman,
-                color: "#FF6C37",
-            },
-            {
-                title: "Supabase",
-                icon: SiSupabase,
-                color: "#3ECF8E",
-            },
-            {
-                title: "AWS",
-                icon: FaAws,
-                color: "#FF9900",
-            },
+            { title: "Git", icon: FaGitAlt, color: "#F05032" },
+            { title: "GitHub", icon: FaGithub, color: "#181717" },
+            { title: "Figma", icon: FaFigma, color: "#F24E1E" },
+            { title: "Linux", icon: FaLinux, color: "#FCC624" },
+            { title: "PostgreSQL", icon: BiLogoPostgresql, color: "#4169E1" },
+            { title: "Docker", icon: FaDocker, color: "#2496ED" },
+            { title: "pandas", icon: SiPandas, color: "#150458" },
+            { title: "scikit-learn", icon: SiScikitlearn, color: "#F7931E" },
         ],
     },
 ] satisfies SkillCategory[];

@@ -25,12 +25,12 @@ export default async function LicensePage() {
           <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
             This license applies to the source code of projects published under{" "}
             <a
-              href="https://github.com/aarabii"
+              href="https://github.com/Yerson-Borda"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
             >
-              github.com/aarabii
+              github.com/Yerson-Borda
             </a>
             , unless a specific repository states a different license in its own{" "}
             <code className="rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
@@ -49,6 +49,8 @@ export default async function LicensePage() {
 
             <p className="font-mono text-xs sm:text-sm text-muted-foreground">
               Copyright (c) 2026 Aarab
+              <br />
+              Copyright (c) 2026 Yerson Borda
             </p>
 
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">

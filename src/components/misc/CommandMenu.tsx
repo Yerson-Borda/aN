@@ -14,13 +14,11 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
-import { FaRegFileLines, FaNewspaper, FaGamepad } from "react-icons/fa6";
+import { FaRegFileLines, FaNewspaper } from "react-icons/fa6";
 
 import {
   mainNav,
-  moreNav,
   homeSections,
-  recommendationsNav,
   type NavItem,
 } from "@/constant";
 import { useIsMac } from "@/hooks/useIsMac";
@@ -96,48 +94,6 @@ export const CommandMenu = ({
 
                 <Kbd>{item.shortcut?.toUpperCase()}</Kbd>
               </CommandShortcut>
-            </CommandItem>
-          ))}
-        </CommandGroup>
-
-        <CommandSeparator />
-
-        <CommandGroup heading="More">
-          {moreNav.map((item) => (
-            <CommandItem
-              onSelect={() => handleNavigate(item.href)}
-              key={item.href}
-            >
-              {item.icons && <item.icons />}
-              <span>{item.label}</span>
-
-              <CommandShortcut>
-                <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
-
-                {item.shift && (
-                  <>
-                    <span>+</span>
-                    <Kbd>Shift</Kbd>
-                  </>
-                )}
-                <span>+</span>
-
-                <Kbd>{item.shortcut?.toUpperCase()}</Kbd>
-              </CommandShortcut>
-            </CommandItem>
-          ))}
-
-          <CommandSeparator />
-
-          {recommendationsNav.map((item) => (
-            <CommandItem
-              onSelect={() => handleNavigate(item.href)}
-              key={item.href}
-            >
-              <FaGamepad className="size-4 text-muted-foreground" />
-              <span className="text-muted-foreground">
-                Recommendations
-              </span>/ <span>{item.label}</span>
             </CommandItem>
           ))}
         </CommandGroup>

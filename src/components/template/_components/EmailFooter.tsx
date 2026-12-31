@@ -10,7 +10,7 @@ export const EmailFooter = () => {
         {domain}
       </Text>
       <Text className="font-sans text-[12px] text-muted m-0 mt-1">
-        {EMAIL_VARIABLES.name} &bull; AI Engineer &amp; Full-Stack Developer
+        {EMAIL_VARIABLES.name} &bull; Software Engineer
       </Text>
       <Text className="font-mono text-[11px] text-muted m-0 mt-1">
         You received this auto-receipt because a message was submitted via{" "}
@@ -18,7 +18,7 @@ export const EmailFooter = () => {
           href={`${EMAIL_VARIABLES.baseURL}/contact`}
           className="text-muted underline hover:text-foreground"
         >
-          aarab.me/contact
+          yerson0810.me/contact
         </Link>
         .
       </Text>

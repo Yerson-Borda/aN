@@ -7,10 +7,10 @@ interface PersonalInfo {
     m: number;
     y: number;
   };
-  about: {
+  summary: {
     text: string;
     highlights: string[];
-  }[];
+  };
 
   profile_image: string;
   profile_image_alt: string;
@@ -34,57 +34,43 @@ interface PersonalInfo {
 }
 
 export const PERSONAL_INFO = {
-  name: "Aarab Nishchal",
-  firstName: "Aarab",
-  lastName: "Nishchal",
+  name: "Yerson Borda",
+  firstName: "Yerson",
+  lastName: "Borda",
 
   DOB: {
-    d: 9,
-    m: 8,
-    y: 2004,
+    d: 24,
+    m: 7,
+    y: 2003,
   },
 
-  about: [
-    {
-      text: "I'm an AI Engineer who builds full-stack products with AI woven into the core, not bolted on top.",
-      highlights: ["AI Engineer"],
-    },
-    {
-      text: "I work across React, TypeScript, Next.js, and Node.js, building interfaces and APIs that stay fast and type-safe end to end.",
-      highlights: ["React, TypeScript, Next.js, and Node.js"],
-    },
-    {
-      text: "On the AI side, I integrate LangChain, Gemini, and Ollama into production workflows — RAG pipelines, agents, and self-correcting validation loops.",
-      highlights: ["LangChain, Gemini, and Ollama"],
-    },
-    {
-      text: "I like taking a messy, manual process and turning it into a system that runs itself — clean code, real infrastructure, no shortcuts.",
-      highlights: [],
-    },
-  ],
+  summary: {
+    text: "Software engineer focused on Android, backend, and scalable system design. I build apps and APIs with Kotlin, KMP, Java, Spring Boot, and Python, dig into data with pandas and scikit-learn, and like turning messy manual processes into systems that run themselves.",
+    highlights: ["Android, backend, and scalable system design", "Kotlin, KMP, Java, Spring Boot, and Python"],
+  },
 
-  profile_image: "/images/me1.png",
-  profile_image_alt: "Aarab Nishchal - AI Engineer & Software Developer",
+  profile_image: "/images/profile.png",
+  profile_image_alt: "Yerson Borda - Software Engineer",
 
-  custom_roles: ["AI Engineer", "Software Engineer"],
+  custom_roles: ["Mobile Developer", "Data Engineer", "Software Engineer"],
 
   currentProfession: {
-    role: "AI Engineer",
-    company: "Ascend HSI",
-    website: "https://ascendhsi.com/",
+    role: "Master's student",
+    company: "HSE University",
+    website: "https://www.hse.ru/en/",
   },
 
   bio: "Stay GOATed.",
 
   location: {
-    city: "Katihar",
-    state: "Bihar",
-    country: "India",
+    city: "Moscow",
+    state: "Moscow",
+    country: "Russia",
   },
   timeZone: {
-    offset: 5.5,
-    name: "Asia/Kolkata",
+    offset: 3,
+    name: "Europe/Moscow",
   },
 
-  contact_email: "hello@aarab.me",
+  contact_email: "kira_yerson2407@mail.ru",
 } satisfies PersonalInfo;

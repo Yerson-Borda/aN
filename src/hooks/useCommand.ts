@@ -19,11 +19,9 @@ export function useCommand({ onCmdOpn }: UseCommandProps) {
       "0:g": () => router.push("/"),
       "0:j": () => router.push("/projects"),
       "0:w": () => router.push("/blogs"),
-      "0:r": () => router.push("/bookmarks"),
 
       "1:c": () => router.push("/contact"),
       "1:v": () => router.push("/resume"),
-      "1:m": () => router.push("/recommendations"),
     };
 
     function handleKeyDown(event: KeyboardEvent) {

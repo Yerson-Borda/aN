@@ -36,7 +36,7 @@ export const EmailTemplate = ({
         </Head>
 
         <Body className="bg-background text-foreground font-sans m-0 p-0">
-          <Preview>Your message just landed | Aarab Nishchal</Preview>
+          <Preview>Your message just landed | Yerson Borda</Preview>
 
           <Container className="bg-surface mx-auto max-w-155 my-8 border border-solid border-border rounded-lg overflow-hidden">
             {/* Top Brand Header */}

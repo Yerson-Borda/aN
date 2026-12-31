@@ -2,12 +2,13 @@ import { Container, Title } from "@/components/common";
 
 import { EXPERIENCE } from "@/constant";
 import { ExperienceCard } from "@/components/cards";
+import TracingBeam from "@/components/misc/TracingBeam";
 
 const Experience = () => {
   return (
     <Container id="experience">
-      <Title heading="Places I've worked" />
-      <div className="space-y-6">
+      <Title heading="Experience" />
+      <TracingBeam className="space-y-6">
         {EXPERIENCE.map((item, index) => (
           <ExperienceCard
             key={`exp-${item.id}`}
@@ -15,7 +16,7 @@ const Experience = () => {
             defaultOpen={index === 0}
           />
         ))}
-      </div>
+      </TracingBeam>
     </Container>
   );
 };

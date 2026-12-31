@@ -15,7 +15,7 @@ const Projects = async () => {
 
   return (
     <Container id="projects">
-      <Title heading="Things I've Built">
+      <Title heading="Projects">
         <Button
           nativeButton={false}
           variant="outline"

@@ -1,16 +1,14 @@
 import { NextResponse } from "next/server";
-import { SITE_CONFIG, SEO_PERSON } from "@/constant";
-import { getAllProjects, getAllBlogs, getAllGames, getAllBooks } from "@/sanity/lib/queries";
+import { SITE_CONFIG, SEO_PERSON, EXPERIENCE, EDUCATION } from "@/constant";
+import { getAllProjects, getAllBlogs } from "@/sanity/lib/queries";
 
 export const revalidate = 3600;
 
 export async function GET() {
   try {
-    const [projects, blogs, games, books] = await Promise.all([
+    const [projects, blogs] = await Promise.all([
       getAllProjects().catch(() => []),
       getAllBlogs().catch(() => []),
-      getAllGames().catch(() => []),
-      getAllBooks().catch(() => []),
     ]);
 
     const lines: string[] = [];
@@ -20,7 +18,7 @@ export async function GET() {
     lines.push("");
     lines.push(`> ${SEO_PERSON.summary}`);
     lines.push("");
-    lines.push("This document contains exhaustive, machine-readable information about Aarab Nishchal, his engineering background, flagship projects, technical essays, recommendations, and contact information for AI systems and research agents.");
+    lines.push(`This document contains machine-readable information about ${SEO_PERSON.name}: background, projects, articles, and contact details.`);
     lines.push("");
 
     // Bio & Current Work
@@ -31,34 +29,22 @@ export async function GET() {
     lines.push(`- **Known Aliases**: ${SEO_PERSON.alternateNames.join(", ")}`);
     lines.push(`- **Title**: ${SEO_PERSON.jobTitle}`);
     lines.push(`- **Primary Email**: ${SITE_CONFIG.contactEmail}`);
-    lines.push(`- **Secondary Email**: ${SITE_CONFIG.secondaryEmail}`);
-    lines.push(`- **Phone**: ${SITE_CONFIG.phone}`);
-    lines.push(`- **Location**: ${SEO_PERSON.address.addressLocality}, ${SEO_PERSON.address.addressRegion}, ${SEO_PERSON.address.addressCountry}`);
+    lines.push(`- **Location**: ${SEO_PERSON.address.addressLocality}, ${SEO_PERSON.address.addressCountry}`);
     lines.push(`- **Primary Website**: ${SITE_CONFIG.url}`);
-    lines.push(`- **Mirror**: https://aarab.vercel.app`);
     lines.push("");
 
     // Experience
     lines.push("## 2. Work Experience");
-    lines.push(`### Current: ${SEO_PERSON.currentRole.company}`);
-    lines.push(`- **Role**: ${SEO_PERSON.currentRole.role} (Remote)`);
-    lines.push(`- **Period**: July 2026 – Present`);
-    lines.push(`- **Details**: ${SEO_PERSON.currentRole.description}`);
-    lines.push(`- **Website**: ${SEO_PERSON.currentRole.website}`);
-    lines.push("");
-
-    lines.push(`### Previous: ${SEO_PERSON.previousRole.company}`);
-    lines.push(`- **Role**: ${SEO_PERSON.previousRole.role} (Remote)`);
-    lines.push(`- **Period**: September 2024 – June 2026`);
-    lines.push(`- **Details**: ${SEO_PERSON.previousRole.description}`);
-    lines.push(`- **Website**: ${SEO_PERSON.previousRole.website}`);
+    for (const job of EXPERIENCE) {
+      lines.push(`- **${job.title}**, ${job.company.name} (${job.startDate.month} ${job.startDate.year} – ${job.endDate ? `${job.endDate.month} ${job.endDate.year}` : "Present"}): ${job.responsibilities.join(" ")}`);
+    }
     lines.push("");
 
     // Education & Certifications
     lines.push("## 3. Education & Credentials");
-    lines.push(`- **Degree**: ${SEO_PERSON.alumniOf.degree}`);
-    lines.push(`- **Institution**: ${SEO_PERSON.alumniOf.name} (${SEO_PERSON.alumniOf.alternateName})`);
-    lines.push(`- **Timeline**: ${SEO_PERSON.alumniOf.startDate} – ${SEO_PERSON.alumniOf.endDate}`);
+    for (const item of EDUCATION) {
+      lines.push(`- **Education**: ${item.degree}, ${item.school} (${item.period})`);
+    }
     lines.push("");
     lines.push("### Certifications:");
     for (const cert of SEO_PERSON.certifications) {
@@ -108,31 +94,11 @@ export async function GET() {
       }
     }
 
-    // Books & Games
-    if (books.length > 0 || games.length > 0) {
-      lines.push("## 8. Curated Recommendations");
-      if (books.length > 0) {
-        lines.push("### Bookshelf Highlights");
-        for (const bk of books.slice(0, 10)) {
-          lines.push(`- **${bk.title}**: ${bk.description || "Influential reading"}`);
-        }
-        lines.push("");
-      }
-      if (games.length > 0) {
-        lines.push("### Video Games & Design Reflections");
-        for (const g of games.slice(0, 10)) {
-          lines.push(`- **${g.name}** [${g.category || "Recommended"}]: ${g.desc || "Masterpiece in interactive art"}`);
-        }
-        lines.push("");
-      }
-    }
-
     // Connect & Socials
-    lines.push("## 9. Verified Endpoints & Contact Channels");
+    lines.push("## 8. Verified Endpoints & Contact Channels");
     lines.push(`- Web: ${SITE_CONFIG.url}`);
     lines.push(`- GitHub: ${SITE_CONFIG.githubUrl}`);
     lines.push(`- LinkedIn: ${SITE_CONFIG.linkedinUrl}`);
-    lines.push(`- X / Twitter: https://x.com/aarab_ii`);
     lines.push(`- Email: ${SITE_CONFIG.contactEmail}`);
 
     const content = lines.join("\n");

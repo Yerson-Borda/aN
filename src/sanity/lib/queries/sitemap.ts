@@ -2,7 +2,7 @@ import { defineQuery } from "next-sanity";
 import { client } from "../client";
 
 export const SITEMAP_DATA_QUERY = defineQuery(
-  `*[_type in ["post", "project", "game"] && defined(slug.current)] {
+  `*[_type in ["post", "project"] && defined(slug.current)] {
     _type,
     "slug": slug.current,
     _updatedAt,
@@ -12,7 +12,7 @@ export const SITEMAP_DATA_QUERY = defineQuery(
 );
 
 export interface SitemapEntryItem {
-  _type: "post" | "project" | "game";
+  _type: "post" | "project";
   slug: string;
   _updatedAt?: string;
   _createdAt?: string;
@@ -26,7 +26,7 @@ export async function getSitemapData(): Promise<SitemapEntryItem[]> {
     {
       next: {
         revalidate: 3600,
-        tags: ["post", "project", "game"],
+        tags: ["post", "project"],
       },
       stega: false,
       perspective: "published",

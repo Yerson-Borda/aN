@@ -104,7 +104,7 @@ export const ContactForm = () => {
         const errorMsg =
           data?.error?.message ||
           data?.error ||
-          "Failed to send email. Please try again or reach out directly at hello@aarab.me.";
+          "Failed to send email. Please try again or reach out directly at kira_yerson2407@mail.ru.";
         const resolvedError =
           typeof errorMsg === "string"
             ? errorMsg

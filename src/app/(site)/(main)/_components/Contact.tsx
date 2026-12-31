@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 const Contact = () => {
   return (
     <Container id="contact">
-      <Title heading="Let's Talk" />
+      <Title heading="Contact" />
 
       <div className="flex flex-col gap-4 sm:gap-6">
         {/* Section 1: Full-Width Email Bar with Click-to-Copy */}

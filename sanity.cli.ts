@@ -13,9 +13,6 @@ const dataset =
 
 export default defineCliConfig({
   api: { projectId: projectId, dataset: dataset },
-  deployment: {
-    appId: "iclrcx845k0w0spyxbhm17br",
-  },
   typegen: {
     enabled: true,
     path: "./src/**/*.{ts,tsx,js,jsx}",

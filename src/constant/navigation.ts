@@ -8,8 +8,6 @@ import {
   FaNewspaper,
   FaPhone,
   FaRegFileLines,
-  FaFolderOpen,
-  FaStar,
 } from "react-icons/fa6";
 
 export interface NavItem {
@@ -61,33 +59,11 @@ export const mainNav: NavItem[] = [
   },
 ] satisfies NavItem[];
 
-export const moreNav: NavItem[] = [
-  {
-    label: "Bookmarks",
-    href: "/bookmarks",
-    type: "route",
-    icons: FaFolderOpen,
-    shortcut: "a",
-  },
-  {
-    label: "Recommendations",
-    href: "/recommendations",
-    type: "route",
-    icons: FaStar,
-    shortcut: "m",
-    shift: true,
-  },
-] satisfies NavItem[];
-
-export const recommendationsNav: NavItem[] = [
-  { label: "Games", href: "/recommendations/games", type: "route" },
-  { label: "Books", href: "/recommendations/books", type: "route" },
-] satisfies NavItem[];
-
 export const homeSections: NavItem[] = [
   { label: "About", href: "#about", type: "anchor" },
-  { label: "Skills", href: "#skills", type: "anchor" },
   { label: "Experience", href: "#experience", type: "anchor" },
+  { label: "Education", href: "#education", type: "anchor" },
+  { label: "Skills", href: "#skills", type: "anchor" },
   { label: "Projects", href: "#projects", type: "anchor" },
   { label: "Blogs", href: "#blogs", type: "anchor" },
   { label: "Contact", href: "#contact", type: "anchor" },

@@ -24,23 +24,23 @@ export default async function PrivacyPage() {
         <div className="max-w-prose pb-16 pt-4 sm:pb-24 sm:pt-6 wrap-break-word font-para space-y-8 sm:space-y-10">
           <div>
             <p className="mb-4 font-mono text-xs text-muted-foreground">
-              <em className="not-italic">Last updated: 18 September 2026</em>
+              <em className="not-italic">Last updated: 31 December 2026</em>
             </p>
 
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
               This policy applies to{" "}
               <strong className="font-semibold text-foreground">
-                aarab.me
+                yerson0810.me
               </strong>
-              , all subdomains of aarab.me, all pages under aarab.me/*, and
+              , all subdomains of yerson0810.me, all pages under yerson0810.me/*, and
               every project published under{" "}
               <a
-                href="https://github.com/aarabii"
+                href="https://github.com/Yerson-Borda"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
               >
-                github.com/aarabii
+                github.com/Yerson-Borda
               </a>{" "}
               that links to this page. If a specific project has its own privacy
               policy, that one applies instead of this one for that project.
@@ -53,7 +53,7 @@ export default async function PrivacyPage() {
             </h2>
 
             <p className="text-base leading-relaxed text-muted-foreground">
-              These sites and projects are built and maintained by Aarab, an
+              These sites and projects are built and maintained by Yerson Borda, an
               individual developer. There is no company behind this, just one
               person building things.
             </p>
@@ -77,7 +77,7 @@ export default async function PrivacyPage() {
             </p>
 
             <p className="text-base leading-relaxed text-muted-foreground">
-              The main site at aarab.me does not collect anything directly. That
+              The main site at yerson0810.me does not collect anything directly. That
               said, infrastructure and analytics tools used to run and monitor
               the site, such as{" "}
               <strong className="font-semibold text-foreground">Vercel</strong>{" "}
@@ -172,28 +172,21 @@ export default async function PrivacyPage() {
               <li className="pl-1">
                 Email:{" "}
                 <a
-                  href="mailto:hi@aarab.me"
+                  href="mailto:kira_yerson2407@mail.ru"
                   className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
                 >
-                  hi@aarab.me
-                </a>{" "}
-                or{" "}
-                <a
-                  href="mailto:hello@aarab.me"
-                  className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
-                >
-                  hello@aarab.me
+                  kira_yerson2407@mail.ru
                 </a>
               </li>
               <li className="pl-1">
                 GitHub: open an issue on the relevant repo at{" "}
                 <a
-                  href="https://github.com/aarabii"
+                  href="https://github.com/Yerson-Borda"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
                 >
-                  github.com/aarabii
+                  github.com/Yerson-Borda
                 </a>
               </li>
             </ul>

@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
-import { mainNav, moreNav, recommendationsNav, type NavItem } from "@/constant";
+import { mainNav, type NavItem } from "@/constant";
 
 interface MobileNavProps {
   projectNav?: NavItem[];
@@ -92,50 +92,6 @@ export const MobileNav = ({
                 {item.icons && (
                   <item.icons className="size-4 text-muted-foreground" />
                 )}
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-
-          <Separator className="my-2" />
-
-          <p className="px-3 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            More
-          </p>
-
-          {moreNav.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                data-active={isActive || undefined}
-                className="flex items-center gap-3 rounded-md px-3 py-3 font-para text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground data-active:bg-accent data-active:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                {item.icons && (
-                  <item.icons className="size-4 text-muted-foreground" />
-                )}
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-
-          <Separator className="my-2" />
-          <p className="px-3 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Recommendations
-          </p>
-          {recommendationsNav.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                data-active={isActive || undefined}
-                className="flex items-center gap-3 rounded-md px-3 py-3 font-para text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground data-active:bg-accent data-active:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <span className="text-muted-foreground">Recommendations</span>/{" "}
                 <span>{item.label}</span>
               </Link>
             );

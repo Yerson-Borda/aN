@@ -53,7 +53,7 @@ export default function ResumePage() {
             <div className="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground">
               <FileText className="size-4 shrink-0 text-muted-foreground" />
               <span className="truncate font-medium text-foreground">
-                aarab_nishchal_resume.pdf
+                yerson_borda_resume.pdf
               </span>
             </div>
 
@@ -64,7 +64,7 @@ export default function ResumePage() {
                 size="sm"
                 render={
                   <a
-                    href="/resume/aarab_nishchal_resume.pdf"
+                    href="/resume/yerson_borda_resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                   />
@@ -81,8 +81,8 @@ export default function ResumePage() {
                 size="sm"
                 render={
                   <a
-                    href="/resume/aarab_nishchal_resume.pdf"
-                    download="aarab_nishchal_resume.pdf"
+                    href="/resume/yerson_borda_resume.pdf"
+                    download="yerson_borda_resume.pdf"
                   />
                 }
               >
@@ -95,10 +95,10 @@ export default function ResumePage() {
           {/* WebP Resume Display */}
           <div className="relative w-full">
             <Image
-              src="/resume/aarab_nishchal_resume.webp"
-              alt="Aarab Nishchal - Resume"
+              src="/resume/yerson_borda_resume.webp"
+              alt="Yerson Borda - Resume"
               width={2481}
-              height={3508}
+              height={4678}
               priority
               className="h-auto w-full object-contain block select-none"
               sizes="(max-width: 768px) 100vw, 712px"

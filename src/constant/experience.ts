@@ -15,15 +15,16 @@ type ExperienceType =
 
 type CompanyData = {
     name: string;
-    url: Url;
-    linkedin: Url;
+    url?: Url;
+    linkedin?: Url;
 };
 
 interface ExperienceItemBase {
     id: string;
     title: string;
     company: CompanyData;
-    type: ExperienceType;
+    type?: ExperienceType;
+    location?: string;
     startDate: DateRange;
     responsibilities: string[];
     stack: string[];
@@ -41,93 +42,56 @@ interface PastExperience extends ExperienceItemBase {
 
 export type ExperienceItem = CurrentExperience | PastExperience;
 
-export const EXPERIENCE = [
+export const EXPERIENCE: ExperienceItem[] = [
     {
         id: "1",
-        title: "Software Engineer Intern",
-        company: {
-            name: "RedSeal Inc",
-            url: "https://redseal.net/",
-            linkedin: "https://www.linkedin.com/company/redseal-co",
-        },
-        type: "internship",
-        startDate: {
-            month: "Nov",
-            year: "2026",
-        },
-        present: true,
+        title: "Android Developer",
+        company: { name: "Arrow VPN" },
+        startDate: { month: "Dec", year: "2025" },
+        endDate: { month: "Jun", year: "2026" },
+        present: false,
         responsibilities: [
-            "Will update this desc soon"
+            "Built the Arrow VPN Android app with Kotlin and Jetpack Compose (Material 3), using a ViewModel, StateFlow and SharedFlow architecture.",
+            "Implemented sign-in and session handling through a custom HTTP client, plus data caching with a cache-first, then server-sync strategy at launch.",
+            "Implemented server selection with latency checks, timing a socket connection to the host and port from the VLESS configuration.",
+            "Developed app settings including auto-connect and a kill switch that blocks manual disconnection and reconnects after an unexpected VPN stop.",
+            "Prepared the VPN foreground-service skeleton and system permission requests for later server-side integration.",
         ],
-        stack: [
-            "Java",
-            "Python",
-            "LLMs",
-            "Plugins",
-            "Prompt Engineering",
-            "AI Agents",
-            "Automation",
-        ],
+        stack: ["Kotlin", "Jetpack Compose", "Material 3", "StateFlow", "VPN"],
     },
     {
         id: "2",
-        title: "AI Enginner Intern",
-        company: {
-            name: "Ascend HSI",
-            url: "https://ascendhsi.com/",
-            linkedin: "https://www.linkedin.com/company/ascendhsi",
-        },
-        type: "internship",
-        startDate: {
-            month: "Jul",
-            year: "2026",
-        },
-        endDate: {
-            month: "Oct",
-            year: "2026",
-        },
+        title: "Software Engineer",
+        company: { name: "3 Balcones Hostel" },
+        location: "Ayacucho, Peru",
+        startDate: { month: "Oct", year: "2025" },
+        endDate: { month: "Dec", year: "2025" },
         present: false,
         responsibilities: [
-            "Building AI-powered features for internal SaaS products, integrating LLM providers into production workflows.",
-            "Developing AI agents to automate repetitive business processes across case management, CRM intelligence, and media placement systems.",
-            "Supporting integration of AI services into web-based applications, working across prompt engineering, automation, and data pipeline tasks.",
-            "Contributing to internal documentation and research on applied generative AI use cases for the company's SaaS platform.",
+            "Developed a desktop app and a mobile app for hostel management that work as a single system.",
+            "Implemented booking management, customer records, and room and service administration.",
+            "Kept data synchronized between the mobile and desktop apps.",
+            "Took part in every stage, from requirements analysis and design to implementation and testing.",
         ],
-        stack: [
-            "Next.js",
-            "Python",
-            "LLMs",
-            "OpenAI",
-            "Prompt Engineering",
-            "AI Agents",
-            "Automation",
-        ],
+        stack: ["Desktop", "Mobile", "Data Sync"],
     },
     {
         id: "3",
-        title: "Software Developer Intern",
-        company: {
-            name: "Unstop",
-            url: "https://unstop.com",
-            linkedin: "https://www.linkedin.com/company/unstop",
-        },
+        title: "Software Engineer Intern",
+        company: { name: "Tomsk State University", url: "https://en.tsu.ru/" },
         type: "internship",
-        startDate: {
-            month: "Sep",
-            year: "2024",
-        },
-        endDate: {
-            month: "Jun",
-            year: "2026",
-        },
+        location: "Tomsk, Russia",
+        startDate: { month: "Jan", year: "2024" },
+        endDate: { month: "Jun", year: "2024" },
         present: false,
         responsibilities: [
-            "Integrated AI-driven n8n automation workflows across internal REST API endpoints and a custom CMS, adding white-label support and dynamic window-title configuration",
-            "Built an AI workflow system to auto-generate and validate vendor assignments, cutting creation and validation time by 60–70%",
-            "Enhanced front-end UI components to surface the new workflow system, streamlining vendor-facing task flows",
-            "Managed CI/CD pipelines via Git and Jenkins to maintain consistent deployments across environments",
-            "Tracked sprint progress and maintained technical documentation in Jira and Confluence",
+            "Developed a .NET REST API for a food delivery web app, covering endpoint design, business logic and database integration.",
+            "Designed and built the ScareMe Android app with Kotlin and Jetpack Compose, following the MVVM pattern.",
+            "Led a team of 4 building a scalable web and mobile application.",
+            "Helped design the application architecture, assign tasks and coordinate teamwork.",
+            "Ran code reviews and joined 50+ pair programming sessions, improving code quality and collaboration.",
+            "Gained hands-on experience with team development, Agile practices and Git repositories.",
         ],
-        stack: ["n8n", "REST APIs", "Git", "Jenkins", "Jira"],
+        stack: [".NET", "REST API", "Kotlin", "Jetpack Compose", "MVVM", "Git"],
     },
-] satisfies ExperienceItem[];
+];

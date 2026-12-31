@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SITE_CONFIG, SEO_PERSON } from "@/constant";
+import { SITE_CONFIG, SEO_PERSON, EXPERIENCE, EDUCATION } from "@/constant";
 import { getAllProjects, getAllBlogs } from "@/sanity/lib/queries";
 
 export const revalidate = 3600;
@@ -23,17 +23,14 @@ export async function GET() {
     lines.push("## Professional Summary");
     lines.push(`- **Full Name**: ${SEO_PERSON.name}`);
     lines.push(`- **Job Title**: ${SEO_PERSON.jobTitle}`);
+    for (const job of EXPERIENCE) {
+      lines.push(`- **${job.title}**, ${job.company.name} (${job.startDate.month} ${job.startDate.year} – ${job.endDate ? `${job.endDate.month} ${job.endDate.year}` : "Present"}): ${job.responsibilities.join(" ")}`);
+    }
+    for (const item of EDUCATION) {
+      lines.push(`- **Education**: ${item.degree}, ${item.school} (${item.period})`);
+    }
     lines.push(
-      `- **Current Role**: ${SEO_PERSON.currentRole.role} at [${SEO_PERSON.currentRole.company}](${SEO_PERSON.currentRole.website}) (${SEO_PERSON.currentRole.description})`
-    );
-    lines.push(
-      `- **Previous Role**: ${SEO_PERSON.previousRole.role} at [${SEO_PERSON.previousRole.company}](${SEO_PERSON.previousRole.website}) (${SEO_PERSON.previousRole.description})`
-    );
-    lines.push(
-      `- **Education**: ${SEO_PERSON.alumniOf.degree}, ${SEO_PERSON.alumniOf.name} (${SEO_PERSON.alumniOf.startDate} - ${SEO_PERSON.alumniOf.endDate})`
-    );
-    lines.push(
-      `- **Location**: ${SEO_PERSON.address.addressLocality}, ${SEO_PERSON.address.addressRegion}, ${SEO_PERSON.address.addressCountry}`
+      `- **Location**: ${SEO_PERSON.address.addressLocality}, ${SEO_PERSON.address.addressCountry}`
     );
     lines.push(`- **Canonical Website**: ${SITE_CONFIG.url}`);
     lines.push(`- **Primary Contact**: ${SITE_CONFIG.contactEmail}`);
@@ -51,9 +48,6 @@ export async function GET() {
     lines.push("## Verified Social Profiles & Links");
     lines.push(`- **GitHub**: ${SITE_CONFIG.githubUrl}`);
     lines.push(`- **LinkedIn**: ${SITE_CONFIG.linkedinUrl}`);
-    lines.push(`- **X (Twitter)**: https://x.com/aarab_ii`);
-    lines.push(`- **LeetCode**: https://leetcode.com/u/aarabii`);
-    lines.push(`- **Portfolio Vercel Mirror**: https://aarab.vercel.app`);
     lines.push("");
 
     // Flagship Systems
@@ -93,11 +87,9 @@ export async function GET() {
     // Main Navigation Sections
     lines.push("## Site Architecture & Exploration");
     lines.push(`- [Projects](${SITE_CONFIG.url}/projects): All curated full-stack systems and GitHub repositories`);
-    lines.push(`- [Blogs](${SITE_CONFIG.url}/blogs): Technical breakdowns on AI engineering and systems design`);
+    lines.push(`- [Blogs](${SITE_CONFIG.url}/blogs): Articles on Android, backend, and system design`);
     lines.push(`- [Resume](${SITE_CONFIG.url}/resume): Interactive CV, verifiable background, and PDF download`);
     lines.push(`- [Contact](${SITE_CONFIG.url}/contact): Get in touch for engineering consulting and roles`);
-    lines.push(`- [Recommendations](${SITE_CONFIG.url}/recommendations): Curated books and transformative video games`);
-    lines.push(`- [Bookmarks](${SITE_CONFIG.url}/bookmarks): High-signal developer utilities and research`);
     lines.push(`- [Full LLM Context](${SITE_CONFIG.url}/llms-full.txt): Comprehensive deep context for LLMs`);
 
     const content = lines.join("\n");

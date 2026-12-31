@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { PERSONAL_INFO, SOCIALS, mainNav, moreNav } from "@/constant";
+import { PERSONAL_INFO, SOCIALS, mainNav } from "@/constant";
 import { FooterWarpText } from "./FooterWarpText";
 
 const Footer = () => {
-  const allNavLinks = [...mainNav, ...moreNav];
   const currentYear = new Date().getFullYear();
 
   return (
@@ -26,7 +25,7 @@ const Footer = () => {
                 role="list"
                 className="grid grid-cols-2 gap-x-6 gap-y-1.5 sm:gap-x-8"
               >
-                {allNavLinks.map((item) => (
+                {mainNav.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}

@@ -3,6 +3,8 @@ export * from "./navigation";
 export * from "./social";
 export * from "./skills";
 export * from "./experience";
+export * from "./education";
+export * from "./about";
 export * from "./lines";
 export * from "./email";
 

@@ -9,6 +9,7 @@ const contentSecurityPolicy = `
   img-src 'self' data: blob: https://cdn.sanity.io https://*.sanity.io https://avatars.githubusercontent.com;
   font-src 'self' data: https://fonts.gstatic.com;
   connect-src 'self' https://*.sanity.io https://*.apicdn.sanity.io wss://*.sanity.io https://vitals.vercel-insights.com;
+  frame-src 'self' https://music.yandex.ru;
   worker-src 'self' blob:;
   media-src 'self' https://cdn.sanity.io https://*.sanity-cdn.com data: blob:;
   object-src 'none';
@@ -76,38 +77,12 @@ const nextConfig: NextConfig = {
     const socialRedirects = [
       {
         source: "/github",
-        destination: "https://github.com/aarabii",
+        destination: "https://github.com/Yerson-Borda",
         permanent: false,
       },
       {
         source: "/linkedin",
-        destination: "https://linkedin.com/in/aarab-nishchal",
-        permanent: false,
-      },
-      {
-        source: "/instagram",
-        destination: "https://instagram.com/aarab.ii",
-        permanent: false,
-      },
-      { source: "/x", destination: "https://x.com/aarab_ii", permanent: false },
-      {
-        source: "/leetcode",
-        destination: "https://leetcode.com/u/aarabii",
-        permanent: false,
-      },
-      {
-        source: "/facebook",
-        destination: "https://facebook.com/zzcwc",
-        permanent: false,
-      },
-      {
-        source: "/snapchat",
-        destination: "https://snapchat.com/add/aarab.ii",
-        permanent: false,
-      },
-      {
-        source: "/telegram",
-        destination: "https://t.me/aarab_ii",
+        destination: "https://www.linkedin.com/in/yerson-borda/",
         permanent: false,
       },
     ];
@@ -130,12 +105,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/direct-resume",
-        destination: "/resume/aarab_nishchal_resume.pdf",
+        destination: "/resume/yerson_borda_resume.pdf",
         permanent: true,
       },
       {
         source: "/email",
-        destination: "mailto:hello@aarab.me",
+        destination: "mailto:kira_yerson2407@mail.ru",
         permanent: false,
       },
       ...socialRedirects,

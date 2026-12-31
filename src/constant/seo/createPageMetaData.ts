@@ -21,10 +21,9 @@ export function createPageMetadata(
     new Set([
       ...(options.keywords || []),
       SITE_CONFIG.name,
-      "AI Engineer",
-      "Full-Stack Developer",
-      "Next.js",
-      "TypeScript",
+      "Software Engineer",
+      "Android Developer",
+      "Kotlin",
     ]),
   );
 
@@ -90,8 +89,6 @@ export function createPageMetadata(
       card: "summary_large_image",
       title: options.title,
       description,
-      site: SITE_CONFIG.twitterHandle,
-      creator: SITE_CONFIG.twitterCreator,
       images: [ogImage],
     },
 

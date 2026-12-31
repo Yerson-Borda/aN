@@ -34,26 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/recommendations`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/recommendations/games`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/recommendations/books`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/bookmarks`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${BASE_URL}/license`,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -99,13 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
               lastModified,
               changeFrequency: "monthly" as const,
               priority: 0.8,
-            };
-          case "game":
-            return {
-              url: `${BASE_URL}/recommendations/games/${slug}`,
-              lastModified,
-              changeFrequency: "yearly" as const,
-              priority: 0.6,
             };
           default:
             return null;

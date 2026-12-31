@@ -1,9 +1,9 @@
 const BASE_EMAIL_VARIABLES = {
-  name: "Aarab Nishchal",
-  firstName: "Aarab",
-  lastName: "Nishchal",
-  baseURL: "https://aarab.me",
-  email: "hello@aarab.me",
+  name: "Yerson Borda",
+  firstName: "Yerson",
+  lastName: "Borda",
+  baseURL: "https://yerson0810.me",
+  email: "kira_yerson2407@mail.ru",
 };
 
 export const EMAIL_VARIABLES = {
@@ -12,25 +12,19 @@ export const EMAIL_VARIABLES = {
   navigationLinks: [
     {
       title: "Projects",
-      desc: "Autonomous agents, full-stack systems, and open-source tooling.",
+      desc: "Android, backend, and data projects.",
       href: `${BASE_EMAIL_VARIABLES.baseURL}/projects`,
       cta: "Explore Projects →",
     },
     {
       title: "Blogs",
-      desc: "Essays on AI architectures, systems design, and web development.",
+      desc: "Notes on Android, backend, and system design.",
       href: `${BASE_EMAIL_VARIABLES.baseURL}/blogs`,
       cta: "Read Articles →",
     },
     {
-      title: "Recommendations",
-      desc: "High-signal books, games, and essays that shaped my thinking.",
-      href: `${BASE_EMAIL_VARIABLES.baseURL}/recommendations`,
-      cta: "Browse Recommendations →",
-    },
-    {
       title: "Resume",
-      desc: "Engineering career timeline, technical proficiencies, and history.",
+      desc: "Experience, education, and technical skills.",
       href: `${BASE_EMAIL_VARIABLES.baseURL}/resume`,
       cta: "View Resume →",
     },
@@ -39,19 +33,11 @@ export const EMAIL_VARIABLES = {
   socials: [
     {
       name: "GitHub",
-      url: "https://github.com/aarabii",
+      url: "https://github.com/Yerson-Borda",
     },
     {
       name: "LinkedIn",
-      url: "https://linkedin.com/in/aarab-nishchal",
-    },
-    {
-      name: "Instagram",
-      url: "https://instagram.com/aarab.ii",
-    },
-    {
-      name: "X",
-      url: "https://x.com/aarab_ii",
+      url: "https://www.linkedin.com/in/yerson-borda/",
     },
   ],
 };

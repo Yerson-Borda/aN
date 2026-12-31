@@ -2,6 +2,7 @@ import { defineQuery } from "next-sanity";
 import { client } from "../client";
 import type { SanityProject } from "@/types/project";
 import { imageFragment } from "./fragments";
+import { LOCAL_PROJECTS } from "@/constant/projects";
 
 export const FEATURED_PROJECTS_QUERY = defineQuery(
     `*[_type == "project" && defined(slug.current) && featured == true] | order(_createdAt asc) {
@@ -65,7 +66,7 @@ export const PROJECT_SLUGS_QUERY = defineQuery(
 );
 
 export async function getFeaturedProjects(): Promise<SanityProject[]> {
-    return await client.fetch(
+    const projects: SanityProject[] = await client.fetch(
         FEATURED_PROJECTS_QUERY,
         {},
         {
@@ -75,10 +76,11 @@ export async function getFeaturedProjects(): Promise<SanityProject[]> {
             },
         }
     );
+    return projects.length > 0 ? projects : LOCAL_PROJECTS;
 }
 
 export async function getAllProjects(): Promise<SanityProject[]> {
-    return await client.fetch(
+    const projects: SanityProject[] = await client.fetch(
         ALL_PROJECTS_QUERY,
         {},
         {
@@ -88,10 +90,11 @@ export async function getAllProjects(): Promise<SanityProject[]> {
             },
         }
     );
+    return projects.length > 0 ? projects : LOCAL_PROJECTS;
 }
 
 export async function getProjectBySlug(slug: string): Promise<SanityProject | null> {
-    return await client.fetch(
+    const project: SanityProject | null = await client.fetch(
         PROJECT_BY_SLUG_QUERY,
         { slug },
         {
@@ -101,6 +104,7 @@ export async function getProjectBySlug(slug: string): Promise<SanityProject | nu
             },
         }
     );
+    return project ?? LOCAL_PROJECTS.find((p) => p.slug === slug) ?? null;
 }
 
 export async function getAllProjectSlugs(): Promise<string[]> {

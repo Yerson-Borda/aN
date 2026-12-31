@@ -23,24 +23,16 @@ export function getPersonJsonLd() {
     url: SITE_CONFIG.url,
     image: SEO_PERSON.image,
     email: `mailto:${SEO_PERSON.email}`,
-    telephone: SEO_PERSON.telephone,
-    gender: SEO_PERSON.gender,
     address: {
       "@type": "PostalAddress",
       addressLocality: SEO_PERSON.address.addressLocality,
-      addressRegion: SEO_PERSON.address.addressRegion,
       addressCountry: SEO_PERSON.address.addressCountry,
     },
-    worksFor: {
-      "@type": "Organization",
-      name: SEO_PERSON.currentRole.company,
-      url: SEO_PERSON.currentRole.website,
-    },
-    alumniOf: {
+    alumniOf: SEO_PERSON.alumniOf.map((school) => ({
       "@type": "CollegeOrUniversity",
-      name: SEO_PERSON.alumniOf.name,
-      alternateName: SEO_PERSON.alumniOf.alternateName,
-    },
+      name: school.name,
+      alternateName: school.alternateName,
+    })),
     sameAs: SEO_PERSON.sameAs,
     knowsAbout: SEO_PERSON.knowsAbout,
     hasCredential: SEO_PERSON.certifications.map((cert) => ({
@@ -152,7 +144,7 @@ export function getContactJsonLd() {
     "@type": "ContactPage",
     "@id": `${url}/#contact`,
     url,
-    name: "Contact Aarab Nishchal",
+    name: "Contact Yerson Borda",
     description: PAGE_SEO.contact.description,
     mainEntity: {
       "@id": `${SITE_CONFIG.url}/#person`,
@@ -242,48 +234,5 @@ export function getArticleJsonLd(blog: {
     },
     ...(blog.coverImage && { image: blog.coverImage }),
     ...(blog.tags && { keywords: blog.tags.join(", ") }),
-  };
-}
-
-/**
- * Generates Schema.org VideoGame JSON-LD for game recommendation pages
- */
-export function getVideoGameJsonLd(game: {
-  name: string;
-  desc?: string | null;
-  slug: string;
-  genres?: string[] | null;
-  developer?: string | null;
-  publisher?: string | null;
-  image?: string | null;
-  steam_link?: string | null;
-  website?: string | null;
-}) {
-  const url = `${SITE_CONFIG.url}/recommendations/games/${game.slug}`;
-  const sameAs = [game.steam_link, game.website].filter(Boolean) as string[];
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "@id": `${url}/#game`,
-    name: game.name,
-    description: game.desc || `Personal notes and specs for ${game.name}.`,
-    url,
-    gamePlatform: ["PC", "Windows"],
-    ...(game.developer && {
-      author: {
-        "@type": "Organization",
-        name: game.developer,
-      },
-    }),
-    ...(game.publisher && {
-      publisher: {
-        "@type": "Organization",
-        name: game.publisher,
-      },
-    }),
-    ...(game.genres && { genre: game.genres }),
-    ...(game.image && { image: game.image }),
-    ...(sameAs.length > 0 && { sameAs }),
   };
 }

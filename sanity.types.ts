@@ -86,87 +86,6 @@ export type Slug = {
   source?: string;
 };
 
-export type Book = {
-  _id: string;
-  _type: "book";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title: string;
-  coverImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  description: string;
-  link?: string;
-};
-
-export type Game = {
-  _id: string;
-  _type: "game";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name: string;
-  slug: Slug;
-  desc?: string;
-  customeCmt?: string;
-  category?: "GOAT" | "Hall of Fame" | "Pretty Good" | "Why Did I Play This";
-  imge_link: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  steam_link?: string;
-  website?: string;
-  other_links?: Array<string>;
-  pc_req?: {
-    min?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-    rec?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-  };
-  developer?: string;
-  publisher?: string;
-  genres?: Array<string>;
-};
-
-export type Bookmark = {
-  _id: string;
-  _type: "bookmark";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name: string;
-  description?: string;
-  url: string;
-  title?: string;
-  link?: string;
-  slug?: Slug;
-};
-
 export type Project = {
   _id: string;
   _type: "project";
@@ -391,9 +310,6 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | Slug
-  | Book
-  | Game
-  | Bookmark
   | Project
   | Post
   | Code
@@ -408,7 +324,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/queries/blogs.ts
 // Variable: FEATURED_BLOGS_QUERY
-// Query: *[_type == "post" && defined(slug.current) && featured == true] | order(date desc) {        _id,        title,        "slug": slug.current,        description,        coverImage {            asset->{                _id,                url,                metadata {                    lqip,                    dimensions {                        width,                        height,                        aspectRatio                    }                }            },            alt,            hotspot,            crop        },        date,        featured,        tags    }
+// Query: *[_type == "post" && defined(slug.current) && featured == true] | order(date desc) {        _id,        title,        "slug": slug.current,        description,        coverImage {                asset->{        _id,        url,        metadata {            lqip,            dimensions {                width,                height,                aspectRatio            }        }    },    alt,    hotspot,    crop        },        date,        featured,        tags    }
 export type FEATURED_BLOGS_QUERY_RESULT = Array<{
   _id: string;
   title: string;
@@ -438,7 +354,7 @@ export type FEATURED_BLOGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries/blogs.ts
 // Variable: ALL_BLOGS_QUERY
-// Query: *[_type == "post" && defined(slug.current)] | order(date desc) {        _id,        title,        "slug": slug.current,        description,        coverImage {            asset->{                _id,                url,                metadata {                    lqip,                    dimensions {                        width,                        height,                        aspectRatio                    }                }            },            alt,            hotspot,            crop        },        date,        featured,        tags    }
+// Query: *[_type == "post" && defined(slug.current)] | order(date desc) {        _id,        title,        "slug": slug.current,        description,        coverImage {                asset->{        _id,        url,        metadata {            lqip,            dimensions {                width,                height,                aspectRatio            }        }    },    alt,    hotspot,    crop        },        date,        featured,        tags    }
 export type ALL_BLOGS_QUERY_RESULT = Array<{
   _id: string;
   title: string;
@@ -468,7 +384,7 @@ export type ALL_BLOGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries/blogs.ts
 // Variable: BLOG_BY_SLUG_QUERY
-// Query: *[_type == "post" && slug.current == $slug][0] {        _id,        title,        "slug": slug.current,        description,        coverImage {            asset->{                _id,                url,                metadata {                    lqip,                    dimensions {                        width,                        height,                        aspectRatio                    }                }            },            alt,            hotspot,            crop        },        date,        featured,        tags,        content    }
+// Query: *[_type == "post" && slug.current == $slug][0] {        _id,        title,        "slug": slug.current,        description,        coverImage {                asset->{        _id,        url,        metadata {            lqip,            dimensions {                width,                height,                aspectRatio            }        }    },    alt,    hotspot,    crop        },        date,        featured,        tags,        content    }
 export type BLOG_BY_SLUG_QUERY_RESULT = {
   _id: string;
   title: string;
@@ -536,22 +452,9 @@ export type BLOG_SLUGS_QUERY_RESULT = Array<{
   slug: string;
 }>;
 
-// Source: src/sanity/lib/queries/bookmarks.ts
-// Variable: ALL_BOOKMARKS_QUERY
-// Query: *[_type == "bookmark"] | order(_createdAt desc) {    _id,    "name": coalesce(name, title),    "title": coalesce(title, name),    "url": coalesce(url, link),    "link": coalesce(link, url),    description,    _createdAt  }
-export type ALL_BOOKMARKS_QUERY_RESULT = Array<{
-  _id: string;
-  name: string;
-  title: string;
-  url: string;
-  link: string;
-  description: string | null;
-  _createdAt: string;
-}>;
-
 // Source: src/sanity/lib/queries/projects.ts
 // Variable: FEATURED_PROJECTS_QUERY
-// Query: *[_type == "project" && defined(slug.current) && featured == true] | order(_createdAt asc) {        _id,        title,        "slug": slug.current,        description,        image {            asset->{                _id,                url,                metadata {                    lqip,                    dimensions {                        width,                        height,                        aspectRatio                    }                }            },            alt,            hotspot,            crop        },        github,        demo,        type,        status,        technologies,        featured    }
+// Query: *[_type == "project" && defined(slug.current) && featured == true] | order(_createdAt asc) {        _id,        title,        "slug": slug.current,        description,        image {                asset->{        _id,        url,        metadata {            lqip,            dimensions {                width,                height,                aspectRatio            }        }    },    alt,    hotspot,    crop        },        github,        demo,        type,        status,        technologies,        featured    }
 export type FEATURED_PROJECTS_QUERY_RESULT = Array<{
   _id: string;
   title: string;
@@ -584,7 +487,7 @@ export type FEATURED_PROJECTS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries/projects.ts
 // Variable: ALL_PROJECTS_QUERY
-// Query: *[_type == "project" && defined(slug.current)] | order(_createdAt asc) {        _id,        title,        "slug": slug.current,        description,        image {            asset->{                _id,                url,                metadata {                    lqip,                    dimensions {                        width,                        height,                        aspectRatio                    }                }            },            alt,            hotspot,            crop        },        github,        demo,        type,        status,        technologies,        featured    }
+// Query: *[_type == "project" && defined(slug.current)] | order(_createdAt asc) {        _id,        title,        "slug": slug.current,        description,        image {                asset->{        _id,        url,        metadata {            lqip,            dimensions {                width,                height,                aspectRatio            }        }    },    alt,    hotspot,    crop        },        github,        demo,        type,        status,        technologies,        featured    }
 export type ALL_PROJECTS_QUERY_RESULT = Array<{
   _id: string;
   title: string;
@@ -617,7 +520,7 @@ export type ALL_PROJECTS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries/projects.ts
 // Variable: PROJECT_BY_SLUG_QUERY
-// Query: *[_type == "project" && slug.current == $slug][0] {        _id,        title,        "slug": slug.current,        description,        image {            asset->{                _id,                url,                metadata {                    lqip,                    dimensions {                        width,                        height,                        aspectRatio                    }                }            },            alt,            hotspot,            crop        },        github,        demo,        type,        status,        technologies,        featured,        content    }
+// Query: *[_type == "project" && slug.current == $slug][0] {        _id,        title,        "slug": slug.current,        description,        image {                asset->{        _id,        url,        metadata {            lqip,            dimensions {                width,                height,                aspectRatio            }        }    },    alt,    hotspot,    crop        },        github,        demo,        type,        status,        technologies,        featured,        content    }
 export type PROJECT_BY_SLUG_QUERY_RESULT = {
   _id: string;
   title: string;
@@ -688,214 +591,6 @@ export type PROJECT_SLUGS_QUERY_RESULT = Array<{
   slug: string;
 }>;
 
-// Source: src/sanity/lib/queries/recommendations.ts
-// Variable: ALL_GAMES_QUERY
-// Query: *[_type == "game"] | order(select(category == "GOAT" => 0, category == "Hall of Fame" => 1, category == "Pretty Good" => 2, 3) asc, name asc) {    _id,    name,    "slug": slug.current,    desc,    customeCmt,    category,    imge_link {      asset->{        _id,        url,        metadata {          lqip,          dimensions {            width,            height,            aspectRatio          }        }      },      alt,      hotspot,      crop    },    steam_link,    website,    other_links,    pc_req,    developer,    publisher,    genres  }
-export type ALL_GAMES_QUERY_RESULT = Array<{
-  _id: string;
-  name: string;
-  slug: string;
-  desc: string | null;
-  customeCmt: string | null;
-  category:
-    "GOAT" | "Hall of Fame" | "Pretty Good" | "Why Did I Play This" | null;
-  imge_link: {
-    asset: {
-      _id: string;
-      url: string;
-      metadata: {
-        lqip: string | null;
-        dimensions: {
-          width: number;
-          height: number;
-          aspectRatio: number;
-        } | null;
-      } | null;
-    } | null;
-    alt: null;
-    hotspot: SanityImageHotspot | null;
-    crop: SanityImageCrop | null;
-  };
-  steam_link: string | null;
-  website: string | null;
-  other_links: Array<string> | null;
-  pc_req: {
-    min?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-    rec?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-  } | null;
-  developer: string | null;
-  publisher: string | null;
-  genres: Array<string> | null;
-}>;
-
-// Source: src/sanity/lib/queries/recommendations.ts
-// Variable: GOAT_GAMES_QUERY
-// Query: *[_type == "game" && category == "GOAT"] | order(name asc) {    _id,    name,    "slug": slug.current,    desc,    customeCmt,    category,    imge_link {      asset->{        _id,        url,        metadata {          lqip,          dimensions {            width,            height,            aspectRatio          }        }      },      alt,      hotspot,      crop    },    steam_link,    website,    other_links,    pc_req,    developer,    publisher,    genres  }
-export type GOAT_GAMES_QUERY_RESULT = Array<{
-  _id: string;
-  name: string;
-  slug: string;
-  desc: string | null;
-  customeCmt: string | null;
-  category: "GOAT";
-  imge_link: {
-    asset: {
-      _id: string;
-      url: string;
-      metadata: {
-        lqip: string | null;
-        dimensions: {
-          width: number;
-          height: number;
-          aspectRatio: number;
-        } | null;
-      } | null;
-    } | null;
-    alt: null;
-    hotspot: SanityImageHotspot | null;
-    crop: SanityImageCrop | null;
-  };
-  steam_link: string | null;
-  website: string | null;
-  other_links: Array<string> | null;
-  pc_req: {
-    min?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-    rec?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-  } | null;
-  developer: string | null;
-  publisher: string | null;
-  genres: Array<string> | null;
-}>;
-
-// Source: src/sanity/lib/queries/recommendations.ts
-// Variable: GAME_BY_SLUG_QUERY
-// Query: *[_type == "game" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    desc,    customeCmt,    category,    imge_link {      asset->{        _id,        url,        metadata {          lqip,          dimensions {            width,            height,            aspectRatio          }        }      },      alt,      hotspot,      crop    },    steam_link,    website,    other_links,    pc_req,    developer,    publisher,    genres  }
-export type GAME_BY_SLUG_QUERY_RESULT = {
-  _id: string;
-  name: string;
-  slug: string;
-  desc: string | null;
-  customeCmt: string | null;
-  category:
-    "GOAT" | "Hall of Fame" | "Pretty Good" | "Why Did I Play This" | null;
-  imge_link: {
-    asset: {
-      _id: string;
-      url: string;
-      metadata: {
-        lqip: string | null;
-        dimensions: {
-          width: number;
-          height: number;
-          aspectRatio: number;
-        } | null;
-      } | null;
-    } | null;
-    alt: null;
-    hotspot: SanityImageHotspot | null;
-    crop: SanityImageCrop | null;
-  };
-  steam_link: string | null;
-  website: string | null;
-  other_links: Array<string> | null;
-  pc_req: {
-    min?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-    rec?: {
-      title?: string;
-      requirements?: Array<{
-        key?: string;
-        value?: string;
-        _type: "requirementItem";
-        _key: string;
-      }>;
-      notes?: Array<string>;
-    };
-  } | null;
-  developer: string | null;
-  publisher: string | null;
-  genres: Array<string> | null;
-} | null;
-
-// Source: src/sanity/lib/queries/recommendations.ts
-// Variable: GAME_SLUGS_QUERY
-// Query: *[_type == "game" && defined(slug.current)] {    "slug": slug.current  }
-export type GAME_SLUGS_QUERY_RESULT = Array<{
-  slug: string;
-}>;
-
-// Source: src/sanity/lib/queries/recommendations.ts
-// Variable: ALL_BOOKS_QUERY
-// Query: *[_type == "book"] | order(_createdAt desc) {    _id,    title,    coverImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions {            width,            height,            aspectRatio          }        }      },      alt,      hotspot,      crop    },    description,    link,    _createdAt  }
-export type ALL_BOOKS_QUERY_RESULT = Array<{
-  _id: string;
-  title: string;
-  coverImage: {
-    asset: {
-      _id: string;
-      url: string;
-      metadata: {
-        lqip: string | null;
-        dimensions: {
-          width: number;
-          height: number;
-          aspectRatio: number;
-        } | null;
-      } | null;
-    } | null;
-    alt: string | null;
-    hotspot: SanityImageHotspot | null;
-    crop: SanityImageCrop | null;
-  } | null;
-  description: string;
-  link: string | null;
-  _createdAt: string;
-}>;
-
 // Source: src/sanity/lib/queries/secrets.ts
 // Variable: SECRET_BY_SLUG_QUERY
 // Query: *[_type in ["secret", "secrets"] && slug.current == $slug][0] {    _id,    "slug": slug.current,    content,    _createdAt,    _updatedAt  }
@@ -946,15 +641,8 @@ export type ALL_SECRET_SLUGS_QUERY_RESULT = Array<string>;
 
 // Source: src/sanity/lib/queries/sitemap.ts
 // Variable: SITEMAP_DATA_QUERY
-// Query: *[_type in ["post", "project", "game"] && defined(slug.current)] {    _type,    "slug": slug.current,    _updatedAt,    _createdAt,    date  }
+// Query: *[_type in ["post", "project"] && defined(slug.current)] {    _type,    "slug": slug.current,    _updatedAt,    _createdAt,    date  }
 export type SITEMAP_DATA_QUERY_RESULT = Array<
-  | {
-      _type: "game";
-      slug: string;
-      _updatedAt: string;
-      _createdAt: string;
-      date: null;
-    }
   | {
       _type: "post";
       slug: string;
@@ -974,23 +662,17 @@ export type SITEMAP_DATA_QUERY_RESULT = Array<
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "post" && defined(slug.current) && featured == true] | order(date desc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        coverImage {\n            asset->{\n                _id,\n                url,\n                metadata {\n                    lqip,\n                    dimensions {\n                        width,\n                        height,\n                        aspectRatio\n                    }\n                }\n            },\n            alt,\n            hotspot,\n            crop\n        },\n        date,\n        featured,\n        tags\n    }': FEATURED_BLOGS_QUERY_RESULT;
-    '*[_type == "post" && defined(slug.current)] | order(date desc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        coverImage {\n            asset->{\n                _id,\n                url,\n                metadata {\n                    lqip,\n                    dimensions {\n                        width,\n                        height,\n                        aspectRatio\n                    }\n                }\n            },\n            alt,\n            hotspot,\n            crop\n        },\n        date,\n        featured,\n        tags\n    }': ALL_BLOGS_QUERY_RESULT;
-    '*[_type == "post" && slug.current == $slug][0] {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        coverImage {\n            asset->{\n                _id,\n                url,\n                metadata {\n                    lqip,\n                    dimensions {\n                        width,\n                        height,\n                        aspectRatio\n                    }\n                }\n            },\n            alt,\n            hotspot,\n            crop\n        },\n        date,\n        featured,\n        tags,\n        content\n    }': BLOG_BY_SLUG_QUERY_RESULT;
+    '*[_type == "post" && defined(slug.current) && featured == true] | order(date desc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        coverImage {\n            \n    asset->{\n        _id,\n        url,\n        metadata {\n            lqip,\n            dimensions {\n                width,\n                height,\n                aspectRatio\n            }\n        }\n    },\n    alt,\n    hotspot,\n    crop\n\n        },\n        date,\n        featured,\n        tags\n    }': FEATURED_BLOGS_QUERY_RESULT;
+    '*[_type == "post" && defined(slug.current)] | order(date desc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        coverImage {\n            \n    asset->{\n        _id,\n        url,\n        metadata {\n            lqip,\n            dimensions {\n                width,\n                height,\n                aspectRatio\n            }\n        }\n    },\n    alt,\n    hotspot,\n    crop\n\n        },\n        date,\n        featured,\n        tags\n    }': ALL_BLOGS_QUERY_RESULT;
+    '*[_type == "post" && slug.current == $slug][0] {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        coverImage {\n            \n    asset->{\n        _id,\n        url,\n        metadata {\n            lqip,\n            dimensions {\n                width,\n                height,\n                aspectRatio\n            }\n        }\n    },\n    alt,\n    hotspot,\n    crop\n\n        },\n        date,\n        featured,\n        tags,\n        content\n    }': BLOG_BY_SLUG_QUERY_RESULT;
     '*[_type == "post" && defined(slug.current)] | order(date desc) [0...20] {\n        "slug": slug.current\n    }': BLOG_SLUGS_QUERY_RESULT;
-    '*[_type == "bookmark"] | order(_createdAt desc) {\n    _id,\n    "name": coalesce(name, title),\n    "title": coalesce(title, name),\n    "url": coalesce(url, link),\n    "link": coalesce(link, url),\n    description,\n    _createdAt\n  }': ALL_BOOKMARKS_QUERY_RESULT;
-    '*[_type == "project" && defined(slug.current) && featured == true] | order(_createdAt asc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        image {\n            asset->{\n                _id,\n                url,\n                metadata {\n                    lqip,\n                    dimensions {\n                        width,\n                        height,\n                        aspectRatio\n                    }\n                }\n            },\n            alt,\n            hotspot,\n            crop\n        },\n        github,\n        demo,\n        type,\n        status,\n        technologies,\n        featured\n    }': FEATURED_PROJECTS_QUERY_RESULT;
-    '*[_type == "project" && defined(slug.current)] | order(_createdAt asc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        image {\n            asset->{\n                _id,\n                url,\n                metadata {\n                    lqip,\n                    dimensions {\n                        width,\n                        height,\n                        aspectRatio\n                    }\n                }\n            },\n            alt,\n            hotspot,\n            crop\n        },\n        github,\n        demo,\n        type,\n        status,\n        technologies,\n        featured\n    }': ALL_PROJECTS_QUERY_RESULT;
-    '*[_type == "project" && slug.current == $slug][0] {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        image {\n            asset->{\n                _id,\n                url,\n                metadata {\n                    lqip,\n                    dimensions {\n                        width,\n                        height,\n                        aspectRatio\n                    }\n                }\n            },\n            alt,\n            hotspot,\n            crop\n        },\n        github,\n        demo,\n        type,\n        status,\n        technologies,\n        featured,\n        content\n    }': PROJECT_BY_SLUG_QUERY_RESULT;
+    '*[_type == "project" && defined(slug.current) && featured == true] | order(_createdAt asc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        image {\n            \n    asset->{\n        _id,\n        url,\n        metadata {\n            lqip,\n            dimensions {\n                width,\n                height,\n                aspectRatio\n            }\n        }\n    },\n    alt,\n    hotspot,\n    crop\n\n        },\n        github,\n        demo,\n        type,\n        status,\n        technologies,\n        featured\n    }': FEATURED_PROJECTS_QUERY_RESULT;
+    '*[_type == "project" && defined(slug.current)] | order(_createdAt asc) {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        image {\n            \n    asset->{\n        _id,\n        url,\n        metadata {\n            lqip,\n            dimensions {\n                width,\n                height,\n                aspectRatio\n            }\n        }\n    },\n    alt,\n    hotspot,\n    crop\n\n        },\n        github,\n        demo,\n        type,\n        status,\n        technologies,\n        featured\n    }': ALL_PROJECTS_QUERY_RESULT;
+    '*[_type == "project" && slug.current == $slug][0] {\n        _id,\n        title,\n        "slug": slug.current,\n        description,\n        image {\n            \n    asset->{\n        _id,\n        url,\n        metadata {\n            lqip,\n            dimensions {\n                width,\n                height,\n                aspectRatio\n            }\n        }\n    },\n    alt,\n    hotspot,\n    crop\n\n        },\n        github,\n        demo,\n        type,\n        status,\n        technologies,\n        featured,\n        content\n    }': PROJECT_BY_SLUG_QUERY_RESULT;
     '*[_type == "project" && defined(slug.current)] | order(_createdAt asc) [0...20] {\n        "slug": slug.current\n    }': PROJECT_SLUGS_QUERY_RESULT;
-    '*[_type == "game"] | order(select(category == "GOAT" => 0, category == "Hall of Fame" => 1, category == "Pretty Good" => 2, 3) asc, name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    desc,\n    customeCmt,\n    category,\n    imge_link {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions {\n            width,\n            height,\n            aspectRatio\n          }\n        }\n      },\n      alt,\n      hotspot,\n      crop\n    },\n    steam_link,\n    website,\n    other_links,\n    pc_req,\n    developer,\n    publisher,\n    genres\n  }': ALL_GAMES_QUERY_RESULT;
-    '*[_type == "game" && category == "GOAT"] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    desc,\n    customeCmt,\n    category,\n    imge_link {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions {\n            width,\n            height,\n            aspectRatio\n          }\n        }\n      },\n      alt,\n      hotspot,\n      crop\n    },\n    steam_link,\n    website,\n    other_links,\n    pc_req,\n    developer,\n    publisher,\n    genres\n  }': GOAT_GAMES_QUERY_RESULT;
-    '*[_type == "game" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    desc,\n    customeCmt,\n    category,\n    imge_link {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions {\n            width,\n            height,\n            aspectRatio\n          }\n        }\n      },\n      alt,\n      hotspot,\n      crop\n    },\n    steam_link,\n    website,\n    other_links,\n    pc_req,\n    developer,\n    publisher,\n    genres\n  }': GAME_BY_SLUG_QUERY_RESULT;
-    '*[_type == "game" && defined(slug.current)] {\n    "slug": slug.current\n  }': GAME_SLUGS_QUERY_RESULT;
-    '*[_type == "book"] | order(_createdAt desc) {\n    _id,\n    title,\n    coverImage {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions {\n            width,\n            height,\n            aspectRatio\n          }\n        }\n      },\n      alt,\n      hotspot,\n      crop\n    },\n    description,\n    link,\n    _createdAt\n  }': ALL_BOOKS_QUERY_RESULT;
     '*[_type in ["secret", "secrets"] && slug.current == $slug][0] {\n    _id,\n    "slug": slug.current,\n    content,\n    _createdAt,\n    _updatedAt\n  }': SECRET_BY_SLUG_QUERY_RESULT;
     '*[_type in ["secret", "secrets"] && defined(slug.current)].slug.current': ALL_SECRET_SLUGS_QUERY_RESULT;
-    '*[_type in ["post", "project", "game"] && defined(slug.current)] {\n    _type,\n    "slug": slug.current,\n    _updatedAt,\n    _createdAt,\n    date\n  }': SITEMAP_DATA_QUERY_RESULT;
+    '*[_type in ["post", "project"] && defined(slug.current)] {\n    _type,\n    "slug": slug.current,\n    _updatedAt,\n    _createdAt,\n    date\n  }': SITEMAP_DATA_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -54,7 +54,7 @@ export async function generateMetadata({
     title: `${blog.title} | Blogs`,
     description:
       blog.description ||
-      `Read ${blog.title} by Aarab Nishchal — technical insights on AI systems, full-stack architecture, and software craftsmanship.`,
+      `Read ${blog.title} by Yerson Borda — notes on software engineering and system design.`,
     path: `/blogs/${slug}`,
     ogType: "article",
     ogImage: ogImageUrl,
@@ -65,7 +65,7 @@ export async function generateMetadata({
     keywords: [
       blog.title,
       ...(blog.tags || []),
-      "AI Engineering",
+      "Software Engineering",
       "Next.js",
       "Software Craftsmanship",
     ],

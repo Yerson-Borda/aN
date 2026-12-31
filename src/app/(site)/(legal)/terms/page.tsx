@@ -23,23 +23,23 @@ export default async function TermsPage() {
         <div className="max-w-prose pb-16 pt-4 sm:pb-24 sm:pt-6 wrap-break-word font-para space-y-8 sm:space-y-10">
           <div>
             <p className="mb-4 font-mono text-xs text-muted-foreground">
-              <em className="not-italic">Last updated: 18 September 2026</em>
+              <em className="not-italic">Last updated: 31 December 2026</em>
             </p>
 
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
               These terms apply to{" "}
               <strong className="font-semibold text-foreground">
-                aarab.me
+                yerson0810.me
               </strong>
-              , all subdomains of aarab.me, all pages under aarab.me/*, and
+              , all subdomains of yerson0810.me, all pages under yerson0810.me/*, and
               every project published under{" "}
               <a
-                href="https://github.com/aarabii"
+                href="https://github.com/Yerson-Borda"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
               >
-                github.com/aarabii
+                github.com/Yerson-Borda
               </a>{" "}
               that links to this page. If a specific project has its own terms,
               that one applies instead of this one for that project.
@@ -65,7 +65,7 @@ export default async function TermsPage() {
 
             <p className="text-base leading-relaxed text-muted-foreground">
               These are personal and independent projects built by one person
-              (Aarab), not a company. Some are experiments, some are tools built
+              (Yerson Borda), not a company. Some are experiments, some are tools built
               for real use, and none of them come with any guarantee of uptime,
               support, or long-term maintenance unless stated otherwise on that
               specific project&apos;s page.
@@ -84,12 +84,12 @@ export default async function TermsPage() {
               </code>{" "}
               file, code published under{" "}
               <a
-                href="https://github.com/aarabii"
+                href="https://github.com/Yerson-Borda"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
               >
-                github.com/aarabii
+                github.com/Yerson-Borda
               </a>{" "}
               is released under the{" "}
               <a
@@ -195,7 +195,7 @@ export default async function TermsPage() {
             </h2>
 
             <p className="text-base leading-relaxed text-muted-foreground">
-              These terms are governed by the laws of India, without regard to
+              These terms are governed by the laws of Russia, without regard to
               conflict-of-law principles.
             </p>
           </section>
@@ -212,28 +212,21 @@ export default async function TermsPage() {
               <li className="pl-1">
                 Email:{" "}
                 <a
-                  href="mailto:hi@aarab.me"
+                  href="mailto:kira_yerson2407@mail.ru"
                   className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
                 >
-                  hi@aarab.me
-                </a>{" "}
-                or{" "}
-                <a
-                  href="mailto:hello@aarab.me"
-                  className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
-                >
-                  hello@aarab.me
+                  kira_yerson2407@mail.ru
                 </a>
               </li>
               <li className="pl-1">
                 GitHub: open an issue on the relevant repo at{" "}
                 <a
-                  href="https://github.com/aarabii"
+                  href="https://github.com/Yerson-Borda"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-foreground underline underline-offset-4 decoration-border transition-colors duration-150 hover:text-muted-foreground hover:decoration-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
                 >
-                  github.com/aarabii
+                  github.com/Yerson-Borda
                 </a>
               </li>
             </ul>

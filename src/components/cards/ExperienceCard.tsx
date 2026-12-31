@@ -7,6 +7,7 @@ import { type ExperienceItem } from "@/constant";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import CardGlow, { trackGlow } from "./CardGlow";
 
 interface ExperienceCardProps {
   item: ExperienceItem;
@@ -26,7 +27,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       {/* Left timeline rail: Node + connector line + branch elbow */}
       <div className="absolute left-0 top-0 bottom-3 flex w-7 sm:w-8 flex-col items-center pointer-events-none select-none">
         {/* Node Box with Code2 */}
-        <div className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card shadow-sm">
+        <div className="relative z-[2] flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card shadow-sm">
           <Code2 className="size-4 text-muted-foreground" />
         </div>
         {/* Vertical connecting line */}
@@ -47,16 +48,18 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
               setIsOpen((prev) => !prev);
             }
           }}
+          onPointerMove={trackGlow}
           role="button"
           tabIndex={0}
           aria-expanded={isOpen}
           aria-controls={`exp-content-${item.id}`}
           className={cn(
-            "group cursor-pointer rounded-lg border border-border bg-card p-6 shadow-sm transition-all duration-150 select-none gap-0",
+            "group relative cursor-pointer rounded-lg border border-border bg-card p-6 shadow-sm transition-all duration-150 select-none gap-0",
             "hover:border-border/80 hover:shadow-md",
             "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           )}
         >
+          <CardGlow />
           {/* Header: Role / Company title + Chevron */}
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-wrap items-baseline gap-x-2.5 min-w-0">
@@ -88,14 +91,24 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
 
           {/* Subtitle: Experience Type + Date Range */}
           <div className="mt-2 flex flex-wrap items-center gap-x-2.5 text-xs sm:text-sm text-muted-foreground font-para">
-            <span className="capitalize">{item.type}</span>
-            <span className="text-border select-none">•</span>
+            {item.type && (
+              <>
+                <span className="capitalize">{item.type}</span>
+                <span className="text-border select-none">•</span>
+              </>
+            )}
             <span>
               {item.startDate.month} {item.startDate.year} –{" "}
               {item.present
                 ? "Present"
                 : `${item.endDate?.month} ${item.endDate?.year}`}
             </span>
+            {item.location && (
+              <>
+                <span className="text-border select-none">•</span>
+                <span>{item.location}</span>
+              </>
+            )}
           </div>
 
           {/* Expandable Responsibilities */}
